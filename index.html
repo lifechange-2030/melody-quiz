@@ -52,6 +52,14 @@ button:disabled{opacity:.4;cursor:default}
 .cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .cats button{background:#ffffff10;border:1px solid #ffffff30;min-height:44px;padding:6px 14px;font-size:15px}
 .cats button[aria-pressed=true]{background:var(--sup);color:#241a55;border-color:var(--sup)}
+.years{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}
+.years .grid{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.years .grid button{min-height:44px;padding:4px 0;font-size:15px;background:#ffffff10;border:1px solid #ffffff30;line-height:1.1}
+.years .grid button small{display:block;font-size:13px;color:var(--mut)}
+.years .grid button[aria-pressed=true]{background:var(--sup);color:#241a55;border-color:var(--sup)}
+.years .grid button[aria-pressed=true] small{color:#4b3d8f}
+.years .quick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.years .quick button{min-height:44px;padding:4px 14px;font-size:15px;background:#ffffff14;border:1px solid #ffffff2a}
 .custom{width:100%;display:flex;flex-direction:column;gap:6px}
 .custom input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff10;color:var(--ink)}
 [hidden]{display:none!important}
@@ -64,8 +72,13 @@ small.note{color:var(--mut);font-size:13px;text-align:center}
   <p>0.1초만 듣고 맞힐 수 있나요? 못 맞히겠으면 조금씩 더 들어 보세요. 짧게 듣고 맞힐수록 점수가 높아요.</p>
   <div class="rec"><div class="lbl"></div><div class="shine"></div></div>
   <div class="cats" id="cats"></div>
+  <div class="years" id="yearBox" hidden>
+    <div class="quick" id="quick"><button data-r="all">전체</button><button data-r="2000">2000년대</button><button data-r="2010">2010년대</button><button data-r="2020">2020년대</button><button data-r="none">선택 해제</button></div>
+    <div class="grid" id="yearGrid"></div>
+    <small class="note" id="yearInfo"></small>
+  </div>
   <div class="custom" id="customBox" hidden>
-    <label for="custom">가수 이름 (쉼표로 구분)</label>
+    <label for="custom">가수 이름 (쉼표로 구분) · 직접 입력은 iTunes 제목 그대로라 영어·로마자 제목이 나올 수 있어요</label>
     <input id="custom" placeholder="예: 아이유, 성시경, 데이식스" autocomplete="off">
   </div>
   <button class="big" id="start">게임 시작</button>
@@ -99,20 +112,24 @@ small.note{color:var(--mut);font-size:13px;text-align:center}
 {
 // 듣기 단계(초)와 단계별 점수
 const LV=[.1,.5,1,2,4,8],PTS=[1000,800,600,400,250,100],ROUNDS=10;
-const THEMES={
-  '걸그룹':['아이브','뉴진스','르세라핌','에스파','블랙핑크','트와이스','i-dle'],
-  '보이그룹':['방탄소년단','세븐틴','스트레이 키즈','NCT 127','투모로우바이투게더','엔하이픈','빅뱅'],
-  '발라드':['아이유','성시경','폴킴','이무진','박효신','백예린','김범수'],
-  '2000년대 가요':['소녀시대','원더걸스','동방신기','2NE1','카라','SG워너비','빅뱅'],
-  '팝':['Taylor Swift','Ed Sheeran','Bruno Mars','Ariana Grande','The Weeknd','Coldplay','Dua Lipa'],
-  '직접 입력':null
-};
+// 한국 노래는 hits.json(연도별 히트곡, 한국어 제목)에서, 팝은 songs.json에서 가져옵니다.
+const THEMES={'연도별 히트곡':'years','걸그룹':'g','보이그룹':'b','발라드':'d','팝':'pop','직접 입력':'custom'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let theme=store.get('gq-theme')||'걸그룹';if(!(theme in THEMES))theme='걸그룹';
+let theme=store.get('gq-theme')||'연도별 히트곡';if(!(theme in THEMES))theme='연도별 히트곡';
+let years=new Set((store.get('gq-years')||'').split(',').filter(Boolean).map(Number)),hits=[];
 $('custom').value=store.get('gq-custom')||'';
-const drawCats=()=>{$('cats').innerHTML=Object.keys(THEMES).map(c=>`<button aria-pressed="${c===theme}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$('customBox').hidden=theme!=='직접 입력'};
+const drawCats=()=>{$('cats').innerHTML=Object.keys(THEMES).map(c=>`<button aria-pressed="${c===theme}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$('customBox').hidden=theme!=='직접 입력';$('yearBox').hidden=theme!=='연도별 히트곡'};
+const counts=()=>{const c={};hits.forEach(h=>c[h.year]=(c[h.year]||0)+1);return c};
+function drawYears(){const c=counts(),ys=Object.keys(c).map(Number).sort((a,b)=>a-b);
+  $('yearGrid').innerHTML=ys.map(y=>`<button aria-pressed="${years.has(y)}" data-y="${y}">${y}<small>${c[y]}곡</small></button>`).join('');
+  const n=ys.filter(y=>years.has(y)).reduce((t,y)=>t+c[y],0);
+  $('yearInfo').textContent=years.size?`${years.size}개 연도 · ${n}곡에서 출제`:'연도를 하나 이상 골라 주세요 (여러 개 선택 가능)';
+  store.set('gq-years',[...years].join(','))}
+$('yearGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=+b.dataset.y;years.has(y)?years.delete(y):years.add(y);drawYears()};
+$('quick').onclick=e=>{const r=e.target.dataset.r;if(!r)return;const ys=Object.keys(counts()).map(Number);
+  years=new Set(r==='none'?[]:r==='all'?ys:ys.filter(y=>y>=+r&&y<+r+10));drawYears()};
 $('cats').onclick=e=>{const c=e.target.dataset.c;if(c){theme=c;store.set('gq-theme',c);drawCats()}};
 const showBest=()=>{const b=store.get('gq-best');$('best').textContent=b?'최고 점수 '+b+'점':''};
 drawCats();showBest();
@@ -145,6 +162,10 @@ async function loadPool(artists){
   return pool}
 
 let songsP=null;
+const getJSON=f=>fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+let hitsP=null;
+const getHits=()=>hitsP||(hitsP=getJSON('hits.json').then(d=>{hits=d;if(!years.size)years=new Set(d.map(h=>h.year).filter(y=>y>=2020));drawYears();return d}).catch(e=>{hitsP=null;throw e}));
+getHits().catch(()=>{$('yearInfo').textContent='곡 목록을 불러오지 못했어요. 새로고침해 보세요.'});
 const getSongs=()=>songsP||(songsP=fetch('songs.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{songsP=null;throw e}));
 getSongs().catch(()=>{});
 
@@ -164,12 +185,14 @@ async function full(){stop();audio.currentTime=0;try{await audio.play();$('disc'
 let pool,qs,qi,lv,score,combo,answered,log;
 function show(id){['home','game','end'].forEach(x=>$(x).hidden=x!==id)}
 $('start').onclick=async()=>{
-  const artists=theme==='직접 입력'?$('custom').value.split(',').map(s=>s.trim()).filter(Boolean):THEMES[theme];
-  if(!artists.length){$('homeMsg').textContent='가수 이름을 하나 이상 입력해 주세요.';return}
-  if(theme==='직접 입력')store.set('gq-custom',$('custom').value);
+  const kind=THEMES[theme],artists=$('custom').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(kind==='custom'&&!artists.length){$('homeMsg').textContent='가수 이름을 하나 이상 입력해 주세요.';return}
+  if(kind==='years'&&!years.size){$('homeMsg').textContent='연도를 하나 이상 골라 주세요.';return}
+  if(kind==='custom')store.set('gq-custom',$('custom').value);
   $('start').disabled=true;$('homeMsg').textContent='노래를 불러오는 중…';
   // 정해진 테마는 미리 만들어 둔 songs.json을 씁니다(iTunes 요청 제한을 피하려고). 직접 입력만 실시간 검색.
-  try{pool=theme==='직접 입력'?await loadPool(artists):(await getSongs())[theme]||[]}catch(e){pool=[]}
+  try{pool=kind==='custom'?await loadPool(artists):kind==='pop'?(await getSongs())['팝']||[]:
+    (await getHits()).filter(h=>kind==='years'?years.has(h.year):h.tag===kind)}catch(e){pool=[]}
   $('start').disabled=false;
   if(pool.length<4){$('homeMsg').textContent='곡을 충분히 불러오지 못했어요. 잠시 뒤 다시 시도하거나 다른 테마·가수로 해 보세요. (iTunes 검색은 1분에 약 20번까지만 돼요)';return}
   $('homeMsg').textContent='';
@@ -202,7 +225,7 @@ function finish(btn){
   else{combo=0;if(btn)btn.classList.add('wrong');$('msg').textContent=btn?'아쉬워요!':'정답 공개'}
   log.push({s,ok,lv});$('pts').textContent=score;$('combo').textContent=combo;
   if(s.art){$('lbl').style.backgroundImage=`url("${s.art}")`;$('lbl').classList.add('art')}
-  $('reveal').innerHTML=`<b>${esc(s.title)}</b><span>${esc(s.artist)}</span>`+(s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">Apple Music에서 듣기</a>`:'');
+  $('reveal').innerHTML=`<b>${esc(s.title)}</b><span>${s.year?esc(s.year)+' · ':''}${esc(s.artist)}</span>`+(s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">Apple Music에서 듣기</a>`:'');
   $('skipB').disabled=true;setMore();$('playB').textContent='▶ 미리듣기 전체 듣기';
   $('next').hidden=false;$('next').textContent=qi<qs.length-1?'다음 문제':'결과 보기';$('next').focus();
   full();
@@ -212,7 +235,7 @@ function end(){
   show('end');const n=log.filter(x=>x.ok).length;$('final').textContent=score;
   const b=+store.get('gq-best')||0;if(score>b)store.set('gq-best',score);
   $('sum').textContent=`${log.length}문제 중 ${n}문제 정답`+(score>b?' · 새 최고 기록!':` · 최고 ${Math.max(b,score)}점`);
-  $('res').innerHTML=log.map(x=>`<li>${x.s.thumb?`<img src="${esc(x.s.thumb)}" alt="">`:''}<div class="t">${x.s.link?`<a href="${esc(x.s.link)}" target="_blank" rel="noopener">${esc(x.s.title)}</a>`:esc(x.s.title)}<span>${esc(x.s.artist)}</span></div><b class="${x.ok?'o':'x'}">${x.ok?LV[x.lv]+'초':'오답'}</b></li>`).join('');
+  $('res').innerHTML=log.map(x=>`<li>${x.s.thumb?`<img src="${esc(x.s.thumb)}" alt="">`:''}<div class="t">${x.s.link?`<a href="${esc(x.s.link)}" target="_blank" rel="noopener">${esc(x.s.title)}</a>`:esc(x.s.title)}<span>${x.s.year?esc(x.s.year)+" · ":""}${esc(x.s.artist)}</span></div><b class="${x.ok?'o':'x'}">${x.ok?LV[x.lv]+'초':'오답'}</b></li>`).join('');
 }
 $('again').onclick=()=>{showBest();show('home')};
 }

@@ -1,0 +1,318 @@
+# 연도|한국어 제목|가수|분류(g 걸그룹, b 보이그룹, d 발라드, s 그 외)|검색어(선택, 비우면 "제목 가수")
+# 연도는 발매 또는 크게 히트한 해 기준입니다.
+2000|거짓말|god|b
+2000|하늘색 풍선|god|b
+2000|아시나요|조성모|d
+2000|너를 위해|임재범|d
+2000|Dash|백지영|s
+2000|바꿔|이정현|s
+# (iTunes 미국 스토어에 없음) 2000|꿍따리 샤바라|클론|s|Kungtari Shabara Clon
+2000|Wild Eyes|신화|b
+2000|ID; Peace B|보아|s
+2001|길|god|b
+2001|Perfect Man|신화|b
+2001|벌써 일년|브라운아이즈|d
+2001|기도|정일영|d
+2002|No.1|보아|s
+2002|Valenti|보아|s
+2002|Never Ending Story|부활|d|Never Ending Story Boohwal
+2002|낭만고양이|체리필터|s
+2002|안되나요|휘성|d
+2003|아틀란티스 소녀|보아|s
+2003|10 Minutes|이효리|s
+# (iTunes 미국 스토어에 없음) 2003|태양을 피하는 방법|비|s|How to Avoid the Sun Rain
+2003|그대 돌아오면|거미|d
+2003|With Me|휘성|d
+2003|와|세븐|s|Come Back To Me SE7EN
+2004|Hug|동방신기|b
+# (iTunes 미국 스토어에 없음) 2004|Tri-Angle|동방신기|b|Tri-Angle TVXQ
+# (iTunes 미국 스토어에 없음) 2004|It's Raining|비|s|It's Raining RAIN
+2004|My Name|보아|s
+2004|열정|세븐|s|Passion SE7EN
+2005|Rising Sun|동방신기|b
+2005|응급실|izi|d
+2005|Fly|에픽하이|s
+2005|Love Love Love|에픽하이|s|Love Love Love Epik High
+2005|사랑했나봐|윤도현|d
+2005|애인 있어요|이은미|d
+2005|Superstar|쥬얼리|g|Superstar Jewelry
+2005|인연|이선희|d
+2005|가시|버즈|d
+2006|U|슈퍼주니어|b
+2006|O-정.반.합.|동방신기|b
+2006|남자를 몰라|버즈|d
+2006|La La La|빅뱅|b
+2006|Get Ya'|이효리|s
+2007|거짓말|빅뱅|b
+2007|마지막 인사|빅뱅|b
+2007|Tell Me|원더걸스|g
+2007|다시 만난 세계|소녀시대|g
+2007|소녀시대|소녀시대|g
+# (iTunes 미국 스토어에 없음) 2007|내 사람|SG워너비|d|내 사람 SG Wannabe
+2007|니가 사는 그 집|박진영|s
+2008|하루하루|빅뱅|b
+2008|붉은 노을|빅뱅|b
+2008|주문 (MIROTIC)|동방신기|b
+2008|So Hot|원더걸스|g
+2008|Nobody|원더걸스|g
+2008|Kissing You|소녀시대|g
+2008|U-Go-Girl|이효리|s
+2008|Rainism|비|s
+# (iTunes 미국 스토어에 없음) 2008|사랑과 전쟁|다비치|d|Love and War DAVICHI
+2008|총맞은 것처럼|백지영|d
+2009|Gee|소녀시대|g
+2009|소원을 말해봐|소녀시대|g
+2009|Sorry, Sorry|슈퍼주니어|b
+2009|Abracadabra|브라운아이드걸스|g
+2009|링딩동|샤이니|b|Ring Ding Dong SHINee
+2009|I Don't Care|2NE1|g
+2009|Fire|2NE1|g
+2009|8282|다비치|d
+2009|Lollipop|빅뱅 2NE1|s
+2009|결혼해줄래|이승기|d
+2009|Heartbreaker|지드래곤|s
+# (iTunes 미국 스토어에 없음) 2009|Mister|카라|g|Mister KARA
+2009|Bo Peep Bo Peep|티아라|g
+2009|Hot Issue|포미닛|g
+2009|Again & Again|2PM|b
+2009|Heartbeat|2PM|b
+2010|Oh!|소녀시대|g
+2010|Run Devil Run|소녀시대|g
+2010|Hoot|소녀시대|g
+2010|Lucifer|샤이니|b
+2010|루팡|카라|g
+2010|미인아 (Bonamana)|슈퍼주니어|b
+2010|Can't Nobody|2NE1|g
+2010|Go Away|2NE1|g
+2010|죽어도 못 보내|2AM|d
+2010|Shock|비스트|b
+2010|그 여자|백지영|d
+2010|Magic|시크릿|g
+2010|좋은 날|아이유|s
+2010|잔소리|아이유 임슬옹|s
+2010|Bad Girl Good Girl|미쓰에이|g
+2011|내가 제일 잘 나가|2NE1|g
+2011|Lonely|2NE1|g
+2011|Ugly|2NE1|g
+2011|Roly-Poly|티아라|g
+2011|The Boys|소녀시대|g
+2011|Mr. Simple|슈퍼주니어|b
+2011|Tonight|빅뱅|b
+2011|Love Song|빅뱅|b|Love Song BIGBANG Alive
+2011|Fiction|비스트|b
+2011|Hands Up|2PM|b
+2011|Bubble Pop!|현아|s
+2011|너랑 나|아이유|s
+2011|Trouble Maker|트러블메이커|s
+2011|Shy Boy|시크릿|g
+2012|강남스타일|싸이|s
+2012|Blue|빅뱅|b|Blue BIGBANG Alive
+2012|Fantastic Baby|빅뱅|b
+2012|Monster|빅뱅|b
+2012|벚꽃 엔딩|버스커 버스커|s
+2012|Lovey-Dovey|티아라|g
+2012|I Love You|2NE1|g
+2012|Sherlock|샤이니|b
+2012|Twinkle|태티서|g
+2012|Touch|미쓰에이|g
+2012|Alone|씨스타|g
+2012|Loving U|씨스타|g
+2012|크레용|지드래곤|s
+2012|Like This|원더걸스|g
+2013|Gentleman|싸이|s
+2013|으르렁|엑소|b
+2013|늑대와 미녀|엑소|b
+2013|I Got a Boy|소녀시대|g
+2013|Give It To Me|씨스타|g
+2013|빠빠빠|크레용팝|g
+2013|분홍신|아이유|s
+2013|Bounce|조용필|s
+2013|있다 없으니까|씨스타19|g
+2013|Dream Girl|샤이니|b
+2013|Hush|미쓰에이|g
+2014|Mr.Mr.|소녀시대|g
+2014|중독|엑소|b
+2014|썸|소유 정기고|s
+2014|위아래|EXID|g|Up & Down EXID
+2014|Something|걸스데이|g
+2014|Darling|걸스데이|g
+2014|Touch My Body|씨스타|g
+2014|눈,코,입|태양|s
+2014|Mr. Chu|에이핑크|g
+2014|LUV|에이핑크|g
+2014|Danger|태민|s
+2015|BANG BANG BANG|빅뱅|b|BANG BANG BANG BIGBANG
+2015|LOSER|빅뱅|b
+2015|IF YOU|빅뱅|b
+2015|Call Me Baby|엑소|b
+2015|Love Me Right|엑소|b
+2015|Ice Cream Cake|레드벨벳|g
+2015|Dumb Dumb|레드벨벳|g
+2015|우아하게 (Like OOH-AHH)|트와이스|g|Like OOH-AHH TWICE
+2015|Shake It|씨스타|g
+2015|Lion Heart|소녀시대|g
+2015|I|태연|s
+2015|오늘부터 우리는|여자친구|g
+2015|Ah-Choo|러블리즈|g
+2015|View|샤이니|b
+2015|만세|세븐틴|b
+2015|I NEED U|방탄소년단|b
+2016|CHEER UP|트와이스|g
+2016|TT|트와이스|g
+2016|휘파람|블랙핑크|g
+2016|붐바야|블랙핑크|g
+2016|불장난|블랙핑크|g
+2016|시간을 달려서|여자친구|g
+2016|너 그리고 나 (NAVILLERA)|여자친구|g
+2016|Russian Roulette|레드벨벳|g
+2016|Monster|엑소|b
+2016|피 땀 눈물|방탄소년단|b
+2016|불타오르네|방탄소년단|b
+2016|Pick Me|PRODUCE 101|g
+2016|Very Very Very|I.O.I|g
+2016|Why So Lonely|원더걸스|g
+2016|아주 NICE|세븐틴|b
+2016|어디에도|엠씨더맥스|d
+2016|11:11|태연|s
+2016|에라 모르겠다|빅뱅|b
+2017|KNOCK KNOCK|트와이스|g
+2017|SIGNAL|트와이스|g
+2017|LIKEY|트와이스|g
+2017|마지막처럼|블랙핑크|g
+2017|봄날|방탄소년단|b
+2017|DNA|방탄소년단|b
+2017|빨간 맛|레드벨벳|g
+2017|피카부|레드벨벳|g
+2017|밤편지|아이유|s
+2017|팔레트|아이유|s
+2017|좋니|윤종신|d
+2017|에너제틱|워너원|b
+2017|나야 나|PRODUCE 101|b
+2017|Ko Ko Bop|엑소|b
+2017|꽃 길|빅뱅|b
+2018|뚜두뚜두|블랙핑크|g|DDU-DU DDU-DU BLACKPINK
+2018|FAKE LOVE|방탄소년단|b
+2018|IDOL|방탄소년단|b
+2018|What is Love?|트와이스|g
+2018|Dance The Night Away|트와이스|g
+2018|YES or YES|트와이스|g
+2018|Bad Boy|레드벨벳|g
+2018|Power Up|레드벨벳|g
+2018|LATATA|(여자)아이들|g|LATATA i-dle
+2018|한(一)|(여자)아이들|g|HANN i-dle
+2018|삐삐|아이유|s
+2018|사랑을 했다|아이콘|b
+2018|Way Back Home|숀|s
+2018|Love Shot|엑소|b
+2018|SOLO|제니|s|SOLO JENNIE
+2019|FANCY|트와이스|g
+2019|Feel Special|트와이스|g
+2019|Kill This Love|블랙핑크|g
+2019|작은 것들을 위한 시|방탄소년단|b
+2019|달라달라|있지|g
+2019|ICY|있지|g
+2019|음파음파|레드벨벳|g
+2019|Psycho|레드벨벳|g
+2019|Senorita|(여자)아이들|g|Senorita i-dle
+2019|어떻게 이별까지 사랑하겠어, 널 사랑하는 거지|AKMU|s
+2019|주저하는 연인들을 위해|잔나비|s
+2019|Blueming|아이유|s
+2020|Dynamite|방탄소년단|b
+2020|Life Goes On|방탄소년단|b
+2020|아무노래|지코|s
+2020|How You Like That|블랙핑크|g
+2020|Lovesick Girls|블랙핑크|g
+2020|에잇|아이유|s
+2020|마리아|화사|s
+2020|Dolphin|오마이걸|g
+2020|살짝 설렜어|오마이걸|g
+2020|WANNABE|있지|g
+2020|MORE & MORE|트와이스|g
+2020|I CAN'T STOP ME|트와이스|g
+2020|다시 여기 바닷가|싹쓰리|s
+2020|Black Mamba|에스파|g
+2020|神메뉴|스트레이 키즈|b|God's Menu Stray Kids
+2021|Next Level|에스파|g
+2021|Savage|에스파|g
+2021|Butter|방탄소년단|b
+# (iTunes 미국 스토어에 없음) 2021|Permission to Dance|방탄소년단|b|Permission to Dance BTS
+2021|Celebrity|아이유|s
+2021|라일락|아이유|s
+2021|strawberry moon|아이유|s
+2021|롤린|브레이브걸스|g
+2021|Weekend|태연|s
+2021|Queendom|레드벨벳|g
+2021|Alcohol-Free|트와이스|g
+2021|신호등|이무진|s
+2021|Dun Dun Dance|오마이걸|g
+2021|LALISA|리사|s
+2021|On The Ground|로제|s
+2021|소리꾼|스트레이 키즈|b
+2021|맛 (Hot Sauce)|NCT DREAM|b
+2022|Attention|뉴진스|g
+2022|Hype Boy|뉴진스|g
+2022|Ditto|뉴진스|g
+2022|LOVE DIVE|아이브|g
+2022|After LIKE|아이브|g
+2022|TOMBOY|(여자)아이들|g|TOMBOY i-dle
+2022|Nxde|(여자)아이들|g|Nxde i-dle
+2022|FEARLESS|르세라핌|g
+2022|ANTIFRAGILE|르세라핌|g
+2022|Pink Venom|블랙핑크|g
+2022|Shut Down|블랙핑크|g
+2022|That That|싸이|s
+2022|사랑인가 봐|멜로망스|d
+2022|봄여름가을겨울|빅뱅|b
+2022|INVU|태연|s
+2022|Feel My Rhythm|레드벨벳|g
+2022|Talk that Talk|트와이스|g
+2022|사건의 지평선|윤하|s
+2022|MANIAC|스트레이 키즈|b
+2023|OMG|뉴진스|g
+2023|Super Shy|뉴진스|g
+2023|ETA|뉴진스|g
+2023|I AM|아이브|g
+2023|Kitsch|아이브|g
+2023|Baddie|아이브|g
+2023|퀸카 (Queencard)|(여자)아이들|g|Queencard i-dle
+2023|UNFORGIVEN|르세라핌|g
+2023|Perfect Night|르세라핌|g
+2023|Spicy|에스파|g
+2023|Drama|에스파|g
+2023|Seven|정국|s|Seven Jung Kook Latto
+2023|Like Crazy|지민|s
+2023|손오공|세븐틴|b
+2023|S-Class|스트레이 키즈|b
+2023|Teddy Bear|STAYC|g
+2023|Love Lee|AKMU|s
+2023|헤어지자 말해요|박재정|d
+2024|Supernova|에스파|g
+2024|Armageddon|에스파|g
+2024|Whiplash|에스파|g
+2024|How Sweet|뉴진스|g
+2024|Supernatural|뉴진스|g
+2024|APT.|로제 브루노 마스|s
+2024|Magnetic|아일릿|g
+2024|클락션 (Klaxon)|(여자)아이들|g|Klaxon i-dle
+2024|나는 아픈 건 딱 질색이니까|(여자)아이들|g|Fate i-dle
+2024|Small girl|이영지|s
+2024|Sticky|키스오브라이프|g|Sticky KISS OF LIFE
+2024|Love wins all|아이유|s
+2024|해야 (HEYA)|아이브|g
+2024|EASY|르세라핌|g
+2024|CRAZY|르세라핌|g
+2024|DRIP|베이비몬스터|g
+2024|고민중독|QWER|g
+2024|첫 만남은 계획대로 되지 않아|TWS|b
+2024|Mantra|제니|s
+2024|POWER|지드래곤|s
+2025|like JENNIE|제니|s
+2025|Dirty Work|에스파|g|Dirty Work aespa
+2025|뛰어|블랙핑크|g|JUMP BLACKPINK
+2025|REBEL HEART|아이브|g
+2025|ATTITUDE|아이브|g
+2025|TOO BAD|지드래곤|s
+2025|HOT|르세라핌|g
+2025|Drowning|WOODZ|s
+2025|나는 반딧불|황가람|s
+2025|오늘만 I LOVE YOU|보이넥스트도어|b
