@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귀명창 노래 퀴즈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d1446;--deep:#120c30;--ink:#f6f1ff;--mut:#b9aee0;--acc:#ff6b57;--sup:#ffd166;--ok:#4fd1a5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0,#3a2a85 0,var(--bg) 55%,var(--deep) 100%);color:var(--ink);font:16px/1.5 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{font:400 clamp(34px,9vw,48px)/1.05 'Black Han Sans',sans-serif;margin:8px 0 0;text-align:center}
+h1 span{color:var(--sup)}
+p{margin:0;color:var(--mut);text-align:center}
+a{color:var(--sup)}
+.rec{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 5px);box-shadow:0 0 0 6px #0a0720,0 20px 60px #0008,0 0 80px #ff6b5740;flex:none}
+.rec .lbl{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0a0720 0 8%,var(--acc) 9% 100%);background-size:cover;background-position:center}
+.rec .lbl.art{box-shadow:0 0 0 3px #0a0720}
+.rec.spin{animation:sp 1.6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rec .shine{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fff0,#ffffff1c,#fff0 20%,#fff0 50%,#ffffff14,#fff0 70%)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.big{background:var(--acc);font:400 22px 'Black Han Sans',sans-serif;padding:14px 40px;box-shadow:0 6px 0 #b8402f}
+.big:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #b8402f}
+.hud{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mut)}
+.hud b{color:var(--ink);font:400 22px 'Black Han Sans',sans-serif}
+.steps{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.steps div{border-radius:10px;padding:6px 2px;text-align:center;background:#ffffff10;border:1px solid #ffffff22;font-size:14px;line-height:1.2}
+.steps div small{display:block;font-size:13px;color:var(--mut)}
+.steps .on{background:var(--sup);color:#241a55;border-color:var(--sup)}
+.steps .on small{color:#4b3d8f}
+.steps .past{background:#ffffff26}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ghost{background:#ffffff14;border:1px solid #ffffff2a}
+.play{background:var(--ok);color:#0c2d24;font-weight:700}
+.opts{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts button{background:#2b2066;border:2px solid #4a3c9a;font-size:16px;min-height:64px;text-align:center;overflow-wrap:anywhere}
+.opts button:hover:not(:disabled){border-color:var(--sup)}
+.opts .right{background:#1f6b55;border-color:var(--ok);opacity:1}
+.opts .wrong{background:#7a2a2a;border-color:var(--acc);opacity:1}
+.msg{min-height:28px;font-size:18px;color:var(--sup);text-align:center}
+.reveal{text-align:center;min-height:48px}
+.reveal b{display:block;font-size:19px}
+.reveal span{color:var(--mut);font-size:15px}
+.list{width:100%;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.list li{display:flex;align-items:center;gap:10px;background:#ffffff0e;border-radius:10px;padding:8px 12px}
+.list img{width:44px;height:44px;border-radius:6px;flex:none}
+.list .t{flex:1}.list .t span{display:block;color:var(--mut);font-size:14px}
+.list .o{color:var(--ok)}.list .x{color:var(--acc)}
+.score{font:400 64px/1 'Black Han Sans',sans-serif;color:var(--sup)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cats button{background:#ffffff10;border:1px solid #ffffff30;min-height:44px;padding:6px 14px;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--sup);color:#241a55;border-color:var(--sup)}
+.custom{width:100%;display:flex;flex-direction:column;gap:6px}
+.custom input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff10;color:var(--ink)}
+[hidden]{display:none!important}
+small.note{color:var(--mut);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){.rec.spin{animation:none}}
+</style></head><body>
+<main>
+<section id="home" style="display:contents">
+  <h1>귀명창 <span>노래 퀴즈</span></h1>
+  <p>0.1초만 듣고 맞힐 수 있나요? 못 맞히겠으면 조금씩 더 들어 보세요. 짧게 듣고 맞힐수록 점수가 높아요.</p>
+  <div class="rec"><div class="lbl"></div><div class="shine"></div></div>
+  <div class="cats" id="cats"></div>
+  <div class="custom" id="customBox" hidden>
+    <label for="custom">가수 이름 (쉼표로 구분)</label>
+    <input id="custom" placeholder="예: 아이유, 성시경, 데이식스" autocomplete="off">
+  </div>
+  <button class="big" id="start">게임 시작</button>
+  <div class="msg" id="homeMsg"></div>
+  <small class="note" id="best"></small>
+</section>
+<section id="game" hidden style="display:contents">
+  <div class="hud"><span>문제 <b id="qn">1</b>/<span id="qt">10</span></span><span>콤보 <b id="combo">0</b></span><span>점수 <b id="pts">0</b></span></div>
+  <div class="rec" id="disc"><div class="lbl" id="lbl"></div><div class="shine"></div></div>
+  <div class="steps" id="steps"></div>
+  <div class="ctl">
+    <button class="play" id="playB">▶ 듣기</button>
+    <button class="ghost" id="moreB">더 듣기</button>
+    <button class="ghost" id="skipB">모르겠어요</button>
+  </div>
+  <div class="reveal" id="reveal"></div>
+  <div class="opts" id="opts"></div>
+  <div class="msg" id="msg"></div>
+  <button class="big" id="next" hidden>다음 문제</button>
+</section>
+<section id="end" hidden style="display:contents">
+  <h1>결과</h1>
+  <div class="score" id="final">0</div>
+  <p id="sum"></p>
+  <ul class="list" id="res"></ul>
+  <button class="big" id="again">다시 하기</button>
+</section>
+<small class="note">미리듣기 음원과 곡 정보는 Apple의 iTunes Search API에서 가져옵니다. 곡마다 Apple Music 링크가 있어요.</small>
+</main>
+<script>
+{
+// 듣기 단계(초)와 단계별 점수
+const LV=[.1,.5,1,2,4,8],PTS=[1000,800,600,400,250,100],ROUNDS=10;
+const THEMES={
+  '걸그룹':['아이브','뉴진스','르세라핌','에스파','블랙핑크','트와이스','(여자)아이들'],
+  '보이그룹':['방탄소년단','세븐틴','스트레이 키즈','NCT 127','투모로우바이투게더','엔하이픈','빅뱅'],
+  '발라드':['아이유','성시경','폴킴','이무진','박효신','백예린','김범수'],
+  '2000년대 가요':['소녀시대','원더걸스','동방신기','2NE1','카라','SG워너비','빅뱅'],
+  '팝':['Taylor Swift','Ed Sheeran','Bruno Mars','Ariana Grande','The Weeknd','Coldplay','Dua Lipa'],
+  '직접 입력':null
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let theme=store.get('gq-theme')||'걸그룹';if(!(theme in THEMES))theme='걸그룹';
+$('custom').value=store.get('gq-custom')||'';
+const drawCats=()=>{$('cats').innerHTML=Object.keys(THEMES).map(c=>`<button aria-pressed="${c===theme}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$('customBox').hidden=theme!=='직접 입력'};
+$('cats').onclick=e=>{const c=e.target.dataset.c;if(c){theme=c;store.set('gq-theme',c);drawCats()}};
+const showBest=()=>{const b=store.get('gq-best');$('best').textContent=b?'최고 점수 '+b+'점':''};
+drawCats();showBest();
+
+// iTunes Search API (JSONP: 브라우저에서 CORS 없이 동작)
+let jn=0;
+function jsonp(url){return new Promise((ok,no)=>{const cb='__it'+(jn++),s=document.createElement('script');
+  const t=setTimeout(()=>{clean();no(new Error('timeout'))},10000);
+  function clean(){clearTimeout(t);delete window[cb];s.remove()}
+  window[cb]=d=>{clean();ok(d)};s.onerror=()=>{clean();no(new Error('load'))};
+  s.src=url+'&callback='+cb;document.head.appendChild(s)})}
+const search=a=>jsonp('https://itunes.apple.com/search?country=KR&media=music&entity=song&attribute=artistTerm&limit=40&term='+encodeURIComponent(a));
+const norm=t=>t.toLowerCase().replace(/\(.*?\)|\[.*?\]|feat\..*$/g,'').replace(/[^0-9a-z가-힣]/g,'');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+async function loadPool(artists){
+  const rs=await Promise.allSettled(artists.map(search)),seen=new Set(),pool=[];
+  for(const r of rs){if(r.status!=='fulfilled')continue;
+    for(const x of r.value.results||[]){if(x.kind!=='song'||!x.previewUrl)continue;
+      const k=norm(x.trackName);if(!k||seen.has(k))continue;seen.add(k);
+      pool.push({title:x.trackName.replace(/\s*\((feat|with)[^)]*\)/i,''),artist:x.artistName,url:x.previewUrl,
+        art:(x.artworkUrl100||'').replace('100x100bb','600x600bb'),thumb:x.artworkUrl100||'',link:x.trackViewUrl||''})}}
+  return pool}
+
+// 오디오
+let audio=null,stopper=0;const preload={};
+function getAudio(s){if(preload[s.url])return preload[s.url];const a=new Audio();a.preload='auto';a.src=s.url;preload[s.url]=a;return a}
+function stop(){cancelAnimationFrame(stopper);if(audio){audio.pause()}$('disc').classList.remove('spin')}
+async function clip(sec){ // 처음부터 sec초만 재생
+  stop();const a=audio;a.currentTime=0;
+  try{await a.play()}catch(e){$('msg').textContent='재생이 막혔어요. ▶ 듣기를 눌러 주세요.';return}
+  $('disc').classList.add('spin');const t0=performance.now();
+  const f=()=>{if(a.currentTime>=sec||performance.now()-t0>sec*1000+250){a.pause();$('disc').classList.remove('spin')}else stopper=requestAnimationFrame(f)};
+  stopper=requestAnimationFrame(f)}
+async function full(){stop();audio.currentTime=0;try{await audio.play();$('disc').classList.add('spin');audio.onended=()=>$('disc').classList.remove('spin')}catch(e){}}
+
+// 게임
+let pool,qs,qi,lv,score,combo,answered,log;
+function show(id){['home','game','end'].forEach(x=>$(x).hidden=x!==id)}
+$('start').onclick=async()=>{
+  const artists=theme==='직접 입력'?$('custom').value.split(',').map(s=>s.trim()).filter(Boolean):THEMES[theme];
+  if(!artists.length){$('homeMsg').textContent='가수 이름을 하나 이상 입력해 주세요.';return}
+  if(theme==='직접 입력')store.set('gq-custom',$('custom').value);
+  $('start').disabled=true;$('homeMsg').textContent='노래를 불러오는 중…';
+  try{pool=await loadPool(artists)}catch(e){pool=[]}
+  $('start').disabled=false;
+  if(pool.length<4){$('homeMsg').textContent='미리듣기가 있는 곡을 충분히 찾지 못했어요. 다른 테마나 가수로 해 보세요.';return}
+  $('homeMsg').textContent='';
+  qs=shuf(pool).slice(0,Math.min(ROUNDS,pool.length));$('qt').textContent=qs.length;
+  qi=0;score=0;combo=0;log=[];show('game');ask(true)};
+function drawSteps(){$('steps').innerHTML=LV.map((s,i)=>`<div class="${i===lv?'on':i<lv?'past':''}">${s}초<small>${PTS[i]}</small></div>`).join('')}
+function ask(first){
+  const s=qs[qi];lv=0;answered=false;audio=getAudio(s);
+  if(qs[qi+1])getAudio(qs[qi+1]);
+  $('qn').textContent=qi+1;$('pts').textContent=score;$('combo').textContent=combo;
+  $('msg').textContent='';$('reveal').innerHTML='';$('next').hidden=true;
+  $('lbl').style.backgroundImage='';$('lbl').classList.remove('art');
+  $('playB').disabled=false;$('skipB').disabled=false;setMore();drawSteps();
+  const wrong=shuf(pool.filter(x=>x!==s)).slice(0,3);
+  $('opts').innerHTML=shuf([s,...wrong]).map(o=>`<button data-u="${esc(o.url)}">${esc(o.title)}</button>`).join('');
+  $('playB').textContent=`▶ ${LV[lv]}초 듣기`;
+  if(!first)clip(LV[lv]);
+}
+function setMore(){const n=LV[lv+1];$('moreB').disabled=answered||!n;$('moreB').textContent=n?`+ 더 듣기 (${n}초)`:'더 듣기'}
+$('playB').onclick=()=>answered?full():clip(LV[lv]);
+$('moreB').onclick=()=>{if(answered||lv>=LV.length-1)return;lv++;drawSteps();setMore();$('playB').textContent=`▶ ${LV[lv]}초 듣기`;clip(LV[lv])};
+$('skipB').onclick=()=>finish(null);
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)finish(b)};
+function finish(btn){
+  if(answered)return;answered=true;
+  const s=qs[qi],ok=!!btn&&btn.dataset.u===s.url;
+  [...$('opts').children].forEach(b=>{b.disabled=true;if(b.dataset.u===s.url)b.classList.add('right')});
+  if(ok){combo++;const p=PTS[lv]+(combo>1?(combo-1)*100:0);score+=p;
+    $('msg').textContent=`정답! ${LV[lv]}초 만에 맞혔어요 +${p}점`+(combo>1?` · ${combo}콤보`:'')}
+  else{combo=0;if(btn)btn.classList.add('wrong');$('msg').textContent=btn?'아쉬워요!':'정답 공개'}
+  log.push({s,ok,lv});$('pts').textContent=score;$('combo').textContent=combo;
+  if(s.art){$('lbl').style.backgroundImage=`url("${s.art}")`;$('lbl').classList.add('art')}
+  $('reveal').innerHTML=`<b>${esc(s.title)}</b><span>${esc(s.artist)}</span>`+(s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">Apple Music에서 듣기</a>`:'');
+  $('skipB').disabled=true;setMore();$('playB').textContent='▶ 미리듣기 전체 듣기';
+  $('next').hidden=false;$('next').textContent=qi<qs.length-1?'다음 문제':'결과 보기';$('next').focus();
+  full();
+}
+$('next').onclick=()=>{stop();if(++qi<qs.length)ask(false);else end()};
+function end(){
+  show('end');const n=log.filter(x=>x.ok).length;$('final').textContent=score;
+  const b=+store.get('gq-best')||0;if(score>b)store.set('gq-best',score);
+  $('sum').textContent=`${log.length}문제 중 ${n}문제 정답`+(score>b?' · 새 최고 기록!':` · 최고 ${Math.max(b,score)}점`);
+  $('res').innerHTML=log.map(x=>`<li>${x.s.thumb?`<img src="${esc(x.s.thumb)}" alt="">`:''}<div class="t">${x.s.link?`<a href="${esc(x.s.link)}" target="_blank" rel="noopener">${esc(x.s.title)}</a>`:esc(x.s.title)}<span>${esc(x.s.artist)}</span></div><b class="${x.ok?'o':'x'}">${x.ok?LV[x.lv]+'초':'오답'}</b></li>`).join('');
+}
+$('again').onclick=()=>{showBest();show('home')};
+}
+</script>
+</body></html>
