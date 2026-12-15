@@ -13,6 +13,6 @@ Apple iTunes Search API의 30초 미리듣기로 노래 제목을 맞히는 웹 
 - 배포: 이 폴더를 GitHub Pages, Netlify, Vercel 같은 정적 호스팅에 올리면 됩니다.
 
 ## 참고
-- 곡 정보는 iTunes Search API(`itunes.apple.com/search`, 한국 스토어)에서 JSONP로 가져오므로 서버나 API 키가 필요 없습니다.
+- 곡 정보는 iTunes Search API(`itunes.apple.com/search`, 미국 스토어: 한국 스토어에는 곡 미리듣기가 거의 없음)에서 JSONP로 가져오므로 서버나 API 키가 필요 없습니다.
 - Apple 이용 약관에 따라 미리듣기는 홍보 목적으로만 사용하고, 곡마다 Apple Music 링크를 표시합니다. 상업적으로 출시하려면 Apple의 약관을 다시 확인하세요.
 - 검색 API는 분당 요청 수 제한(약 20회)이 있습니다. 테마 하나를 불러올 때 가수 수만큼 요청합니다.

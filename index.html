@@ -100,7 +100,7 @@ small.note{color:var(--mut);font-size:13px;text-align:center}
 // 듣기 단계(초)와 단계별 점수
 const LV=[.1,.5,1,2,4,8],PTS=[1000,800,600,400,250,100],ROUNDS=10;
 const THEMES={
-  '걸그룹':['아이브','뉴진스','르세라핌','에스파','블랙핑크','트와이스','(여자)아이들'],
+  '걸그룹':['아이브','뉴진스','르세라핌','에스파','블랙핑크','트와이스','i-dle'],
   '보이그룹':['방탄소년단','세븐틴','스트레이 키즈','NCT 127','투모로우바이투게더','엔하이픈','빅뱅'],
   '발라드':['아이유','성시경','폴킴','이무진','박효신','백예린','김범수'],
   '2000년대 가요':['소녀시대','원더걸스','동방신기','2NE1','카라','SG워너비','빅뱅'],
@@ -124,14 +124,21 @@ function jsonp(url){return new Promise((ok,no)=>{const cb='__it'+(jn++),s=docume
   function clean(){clearTimeout(t);delete window[cb];s.remove()}
   window[cb]=d=>{clean();ok(d)};s.onerror=()=>{clean();no(new Error('load'))};
   s.src=url+'&callback='+cb;document.head.appendChild(s)})}
-const search=a=>jsonp('https://itunes.apple.com/search?country=KR&media=music&entity=song&attribute=artistTerm&limit=40&term='+encodeURIComponent(a));
+// 한국 스토어에는 곡 미리듣기가 거의 없어 미국 스토어를 씁니다(한국 가수도 검색됨).
+const search=async a=>{const k='gq-s:'+a;try{const c=sessionStorage.getItem(k);if(c)return JSON.parse(c)}catch(e){}
+  const d=await jsonp('https://itunes.apple.com/search?country=US&media=music&entity=song&attribute=artistTerm&limit=50&term='+encodeURIComponent(a));
+  try{sessionStorage.setItem(k,JSON.stringify(d))}catch(e){}return d};
 const norm=t=>t.toLowerCase().replace(/\(.*?\)|\[.*?\]|feat\..*$/g,'').replace(/[^0-9a-z가-힣]/g,'');
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 async function loadPool(artists){
   const rs=await Promise.allSettled(artists.map(search)),seen=new Set(),pool=[];
   for(const r of rs){if(r.status!=='fulfilled')continue;
-    for(const x of r.value.results||[]){if(x.kind!=='song'||!x.previewUrl)continue;
+    const songs=(r.value.results||[]).filter(x=>x.kind==='song'&&x.previewUrl);
+    // 검색어와 무관한 가수 곡을 빼기 위해, 가장 많이 나온 가수 이름을 기준으로 거릅니다.
+    const cnt={};songs.forEach(x=>cnt[x.artistName]=(cnt[x.artistName]||0)+1);
+    const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'';
+    for(const x of songs){if(!x.artistName.includes(top))continue;
       const k=norm(x.trackName);if(!k||seen.has(k))continue;seen.add(k);
       pool.push({title:x.trackName.replace(/\s*\((feat|with)[^)]*\)/i,''),artist:x.artistName,url:x.previewUrl,
         art:(x.artworkUrl100||'').replace('100x100bb','600x600bb'),thumb:x.artworkUrl100||'',link:x.trackViewUrl||''})}}
@@ -159,7 +166,7 @@ $('start').onclick=async()=>{
   $('start').disabled=true;$('homeMsg').textContent='노래를 불러오는 중…';
   try{pool=await loadPool(artists)}catch(e){pool=[]}
   $('start').disabled=false;
-  if(pool.length<4){$('homeMsg').textContent='미리듣기가 있는 곡을 충분히 찾지 못했어요. 다른 테마나 가수로 해 보세요.';return}
+  if(pool.length<4){$('homeMsg').textContent='곡을 충분히 불러오지 못했어요. 잠시 뒤 다시 시도하거나 다른 테마·가수로 해 보세요. (iTunes 검색은 1분에 약 20번까지만 돼요)';return}
   $('homeMsg').textContent='';
   qs=shuf(pool).slice(0,Math.min(ROUNDS,pool.length));$('qt').textContent=qs.length;
   qi=0;score=0;combo=0;log=[];show('game');ask(true)};
