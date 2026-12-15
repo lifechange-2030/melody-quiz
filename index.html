@@ -144,6 +144,10 @@ async function loadPool(artists){
         art:(x.artworkUrl100||'').replace('100x100bb','600x600bb'),thumb:x.artworkUrl100||'',link:x.trackViewUrl||''})}}
   return pool}
 
+let songsP=null;
+const getSongs=()=>songsP||(songsP=fetch('songs.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{songsP=null;throw e}));
+getSongs().catch(()=>{});
+
 // 오디오
 let audio=null,stopper=0;const preload={};
 function getAudio(s){if(preload[s.url])return preload[s.url];const a=new Audio();a.preload='auto';a.src=s.url;preload[s.url]=a;return a}
@@ -164,7 +168,8 @@ $('start').onclick=async()=>{
   if(!artists.length){$('homeMsg').textContent='가수 이름을 하나 이상 입력해 주세요.';return}
   if(theme==='직접 입력')store.set('gq-custom',$('custom').value);
   $('start').disabled=true;$('homeMsg').textContent='노래를 불러오는 중…';
-  try{pool=await loadPool(artists)}catch(e){pool=[]}
+  // 정해진 테마는 미리 만들어 둔 songs.json을 씁니다(iTunes 요청 제한을 피하려고). 직접 입력만 실시간 검색.
+  try{pool=theme==='직접 입력'?await loadPool(artists):(await getSongs())[theme]||[]}catch(e){pool=[]}
   $('start').disabled=false;
   if(pool.length<4){$('homeMsg').textContent='곡을 충분히 불러오지 못했어요. 잠시 뒤 다시 시도하거나 다른 테마·가수로 해 보세요. (iTunes 검색은 1분에 약 20번까지만 돼요)';return}
   $('homeMsg').textContent='';
